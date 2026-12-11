@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="PaycheckKit: free paycheck and salary calculators. Estimate your take-home pay, convert hourly pay to salary, work out overtime, raises, bonuses, commissions, PTO payouts and more — fast, private, and free." />
+<meta property="og:title" content="PaycheckKit — Free Paycheck &amp; Salary Calculators">
+<meta property="og:description" content="PaycheckKit: free paycheck and salary calculators. Estimate your take-home pay, convert hourly pay to salary, work out overtime, raises, bonuses, commissions…">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://paycheckkit.tapetoolhq.com/">
+    <link rel="canonical" href="https://paycheckkit.tapetoolhq.com/" />
+    <link rel="icon" href="data:," />
+    <title>PaycheckKit — Free Paycheck &amp; Salary Calculators</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "PaycheckKit",
+      "url": "https://paycheckkit.tapetoolhq.com/",
+      "description": "Free paycheck and salary calculators: take-home pay estimates, hourly to salary conversion, overtime, raises, bonuses, commissions and PTO payouts."
+    }
+    </script>
+    <style>
+      :root {
+        --bg: #f4f7fc;
+        --surface: #ffffff;
+        --surface-2: #eef3fb;
+        --ink: #16233c;
+        --muted: #5a6b85;
+        --line: #d9e2f0;
+        --blue: #2563eb;
+        --blue-dark: #1e40af;
+        --blue-soft: #e8effd;
+        --green: #15803d;
+        --green-bright: #16a34a;
+        --green-soft: #e7f6ec;
+        --amber-soft: #fdf3e3;
+        --amber-ink: #8a5a12;
+        --shadow: 0 1px 2px rgba(18, 38, 76, .06), 0 8px 24px rgba(18, 38, 76, .06);
+        --radius: 14px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0a1120;
+          --surface: #121d33;
+          --surface-2: #182740;
+          --ink: #e9eff9;
+          --muted: #9db1cc;
+          --line: #263755;
+          --blue: #6ea8ff;
+          --blue-dark: #9cc2ff;
+          --blue-soft: #1b2f56;
+          --green: #4ade80;
+          --green-bright: #4ade80;
+          --green-soft: #14301f;
+          --amber-soft: #33270f;
+          --amber-ink: #f0c169;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--blue); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--blue);
+        background: linear-gradient(135deg, #1e40af 0%, #2563eb 55%, #2f6fe4 100%);
+        color: #fff;
+        padding: 52px 0 44px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .hero { background: linear-gradient(135deg, #12275c 0%, #1a3a8f 55%, #1e46ad 100%); }
+      }
+      .hero h1 {
+        margin: 0 0 12px;
+        font-size: clamp(1.9rem, 4.5vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.12;
+        max-width: 22ch;
+      }
+      .hero p.lede {
+        margin: 0 0 26px;
+        font-size: 1.08rem;
+        color: rgba(255,255,255,.88);
+        max-width: 62ch;
+      }
+      .hero-stats { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 22px; font-size: .92rem; color: rgba(255,255,255,.85); }
+      .hero-stats strong { color: #fff; font-weight: 700; }
+      .searchbar { display: flex; gap: 10px; max-width: 640px; }
+      .searchbar input {
+        flex: 1 1 auto; min-width: 0;
+        padding: 13px 16px;
+        font: inherit; font-size: 1rem;
+        color: var(--ink);
+        background: var(--surface);
+        border: 2px solid transparent;
+        border-radius: 10px;
+        outline: none;
+      }
+      .searchbar input:focus { border-color: #93c5fd; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .chip {
+        font: inherit; font-size: .92rem; font-weight: 600;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1.5px solid rgba(255,255,255,.55);
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+      }
+      .chip:hover { background: rgba(255,255,255,.14); }
+      .chip[aria-pressed="true"] { background: #fff; color: #1e40af; border-color: #fff; }
+
+      /* ---------- Layout ---------- */
+      main { padding: 34px 0 8px; }
+      .grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
+      @media (min-width: 900px) {
+        .grid { grid-template-columns: 1fr 1fr; }
+        .tool.hero-tool { grid-column: 1 / -1; }
+      }
+      .no-results {
+        display: none;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 26px;
+        text-align: center;
+        color: var(--muted);
+      }
+
+      /* ---------- Tool cards ---------- */
+      .tool {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 24px;
+        display: flex; flex-direction: column;
+      }
+      .tool-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 6px; }
+      .tool-icon {
+        flex: 0 0 auto;
+        width: 44px; height: 44px;
+        display: grid; place-items: center;
+        background: var(--blue-soft);
+        color: var(--blue);
+        border-radius: 11px;
+      }
+      .tool-icon svg { width: 24px; height: 24px; }
+      .tool h2 { margin: 2px 0 0; font-size: 1.28rem; font-weight: 700; letter-spacing: -0.01em; }
+      .tool .cat {
+        display: inline-block; margin-top: 3px;
+        font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+        color: var(--green);
+      }
+      .tool .desc { margin: 8px 0 18px; color: var(--muted); font-size: .96rem; }
+      .hero-tool { border-top: 4px solid var(--blue); }
+      .hero-tool .tool-icon { background: var(--blue); color: #fff; }
+
+      .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 520px) { .fields { grid-template-columns: 1fr; } }
+      .field { display: flex; flex-direction: column; gap: 6px; }
+      .field.full { grid-column: 1 / -1; }
+      label { font-size: .86rem; font-weight: 600; color: var(--ink); }
+      .hint { font-size: .78rem; color: var(--muted); font-weight: 400; }
+      input[type="number"], select {
+        font: inherit; font-size: 1rem;
+        padding: 10px 12px;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 9px;
+        width: 100%;
+        outline: none;
+      }
+      input[type="number"]:focus, select:focus { border-color: var(--blue); }
+      .money-input { position: relative; }
+      .money-input span {
+        position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+        color: var(--muted); font-weight: 600; pointer-events: none;
+      }
+      .money-input input { padding-left: 26px; }
+      .pct-input { position: relative; }
+      .pct-input span {
+        position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+        color: var(--muted); font-weight: 600; pointer-events: none;
+      }
+      .pct-input input { padding-right: 30px; }
+
+      .segmented {
+        display: flex; gap: 0;
+        border: 1.5px solid var(--line);
+        border-radius: 9px; overflow: hidden;
+      }
+      .segmented label {
+        flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
+        text-align: center; cursor: pointer;
+        padding: 9px 6px; font-size: .9rem; font-weight: 600;
+        background: var(--surface); color: var(--muted);
+      }
+      .segmented label + label { border-left: 1.5px solid var(--line); }
+      .segmented input { margin: 0; width: 16px; height: 16px; accent-color: var(--blue); flex: 0 0 auto; }
+      .segmented label:has(input:checked) { background: var(--blue); color: #fff; }
+      .segmented label:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+      /* ---------- Results ---------- */
+      .results { margin-top: 20px; border-top: 1px dashed var(--line); padding-top: 18px; }
+      .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      @media (max-width: 520px) { .stat-row { grid-template-columns: 1fr; } }
+      .stat-row.two { grid-template-columns: repeat(2, 1fr); }
+      @media (max-width: 520px) { .stat-row.two { grid-template-columns: 1fr; } }
+      .stat {
+        background: var(--surface-2);
+        border-radius: 10px;
+        padding: 13px 14px;
+      }
+      .stat .k { display: block; font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+      .stat .v { display: block; margin-top: 3px; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+      .stat.net { background: var(--green-soft); }
+      .stat.net .v { color: var(--green); }
+      .stat.net .k { color: var(--green); }
+      .breakdown { margin-top: 16px; }
+      .breakdown .row {
+        display: flex; justify-content: space-between; gap: 16px;
+        padding: 8px 2px;
+        border-bottom: 1px solid var(--line);
+        font-size: .97rem;
+      }
+      .breakdown .row:last-child { border-bottom: none; }
+      .breakdown .row .amt { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .breakdown .row.total { font-size: 1.05rem; }
+      .breakdown .row.total .amt { color: var(--green); }
+      .breakdown .row .sub { color: var(--muted); font-weight: 400; }
+      table.freq { width: 100%; border-collapse: collapse; margin-top: 6px; font-size: .97rem; }
+      table.freq th, table.freq td { padding: 9px 8px; text-align: left; border-bottom: 1px solid var(--line); }
+      table.freq th { font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+      table.freq td.amt, table.freq th.amt { text-align: right; font-variant-numeric: tabular-nums; }
+      table.freq td.amt { font-weight: 700; }
+      table.freq tr:last-child td { border-bottom: none; }
+      .note {
+        margin-top: 14px; font-size: .85rem; color: var(--muted);
+        background: var(--surface-2); border-radius: 9px; padding: 10px 12px;
+      }
+      .estimate-tag {
+        display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+        background: var(--amber-soft); color: var(--amber-ink);
+        border-radius: 6px; padding: 3px 8px; margin-left: 8px; vertical-align: middle;
+      }
+
+      /* ---------- Sections ---------- */
+      section.info { padding: 40px 0 6px; }
+      section.info h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.01em; margin: 0 0 12px; }
+      section.info p { color: var(--muted); max-width: 75ch; margin: 0 0 12px; }
+      section.info p strong { color: var(--ink); }
+      .disclaimer {
+        margin-top: 26px;
+        background: var(--amber-soft);
+        color: var(--amber-ink);
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        font-size: .93rem;
+      }
+      .disclaimer strong { display: block; margin-bottom: 4px; font-size: .8rem; letter-spacing: .07em; text-transform: uppercase; }
+
+      footer { margin-top: 44px; background: var(--surface); border-top: 1px solid var(--line); padding: 36px 0 40px; }
+      footer h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 6px; }
+      footer p.sub { color: var(--muted); margin: 0 0 18px; font-size: .95rem; }
+      .network { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 18px; list-style: none; margin: 0; padding: 0; }
+      @media (min-width: 700px) { .network { grid-template-columns: repeat(3, 1fr); } }
+      @media (min-width: 1000px) { .network { grid-template-columns: repeat(4, 1fr); } }
+      .network a {
+        display: block; padding: 11px 13px;
+        border: 1px solid var(--line); border-radius: 10px;
+        text-decoration: none; color: var(--ink);
+        background: var(--surface);
+      }
+      .network a:hover { border-color: var(--blue); }
+      .network .n { display: block; font-weight: 700; font-size: .95rem; }
+      .network .d { display: block; font-size: .8rem; color: var(--muted); margin-top: 1px; }
+      .foot-note { margin-top: 26px; color: var(--muted); font-size: .85rem; }
+    </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SFHDW3Q878"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-SFHDW3Q878');</script>
+</head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <h1>Know exactly what your pay really is</h1>
+        <p class="lede">PaycheckKit turns salaries, hourly wages, overtime, raises and bonuses into clear, honest numbers. Every calculator is free, runs right in your browser, and never asks you to sign up.</p>
+        <div class="searchbar">
+          <input type="search" id="toolSearch" placeholder="Search tools — try “overtime”, “raise” or “bonus”…" aria-label="Search tools" />
+        </div>
+        <div class="chips" role="group" aria-label="Filter tools by category">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All tools</button>
+          <button type="button" class="chip" data-filter="paycheck" aria-pressed="false">Paycheck</button>
+          <button type="button" class="chip" data-filter="convert" aria-pressed="false">Convert</button>
+          <button type="button" class="chip" data-filter="extra" aria-pressed="false">Extra Pay</button>
+        </div>
+        <div class="hero-stats">
+          <span><strong>10</strong> free calculators</span>
+          <span><strong>100%</strong> private — math happens on your device</span>
+          <span><strong>$0</strong> — no fees, no sign-up</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="grid" id="toolGrid">
+
+        <!-- 1. Paycheck Calculator -->
+        <article class="tool hero-tool" data-cat="paycheck" data-search="paycheck take home pay tax deductions net salary hourly federal fica state estimate stub">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01M8 19h.01M12 19h.01M16 19h.01"/></svg>
+            </div>
+            <div>
+              <h2>Paycheck Calculator <span class="estimate-tag">Estimate</span></h2>
+              <span class="cat">Paycheck</span>
+            </div>
+          </div>
+          <p class="desc">Work out your real take-home pay. Enter your salary or hourly wage and we estimate federal tax, Social Security and Medicare, plus any state tax, so you can see exactly what should land in your bank account.</p>
+          <div class="fields">
+            <div class="field full">
+              <label>How are you paid?</label>
+              <div class="segmented" role="radiogroup" aria-label="Pay type">
+                <label><input type="radio" name="pc-type" value="salary" checked /> Annual salary</label>
+                <label><input type="radio" name="pc-type" value="hourly" /> Hourly wage</label>
+              </div>
+            </div>
+            <div class="field" id="pc-salary-field">
+              <label for="pc-salary">Annual salary</label>
+              <div class="money-input"><span>$</span><input type="number" id="pc-salary" value="65000" min="0" step="100" /></div>
+            </div>
+            <div class="field" id="pc-hourly-field" style="display:none">
+              <label for="pc-rate">Hourly wage</label>
+              <div class="money-input"><span>$</span><input type="number" id="pc-rate" value="28" min="0" step="0.25" /></div>
+            </div>
+            <div class="field" id="pc-hours-field" style="display:none">
+              <label for="pc-hours">Hours per week</label>
+              <input type="number" id="pc-hours" value="40" min="0" max="168" step="1" />
+            </div>
+            <div class="field">
+              <label for="pc-freq">Pay frequency</label>
+              <select id="pc-freq">
+                <option value="52">Weekly (52 paychecks)</option>
+                <option value="26" selected>Biweekly (26 paychecks)</option>
+                <option value="24">Semimonthly (24 paychecks)</option>
+                <option value="12">Monthly (12 paychecks)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pc-status">Filing status</label>
+              <select id="pc-status">
+                <option value="single" selected>Single</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="pc-state">State tax <span class="hint">(optional, flat %)</span></label>
+              <div class="pct-input"><input type="number" id="pc-state" value="0" min="0" max="20" step="0.1" /><span>%</span></div>
+            </div>
+          </div>
+          <div class="results" aria-live="polite">
+            <div class="stat-row">
+              <div class="stat net"><span class="k">Net per paycheck</span><span class="v" id="pc-net-check">—</span></div>
+              <div class="stat net"><span class="k">Net per month</span><span class="v" id="pc-net-month">—</span></div>
+              <div class="stat net"><span class="k">Net per year</span><span class="v" id="pc-net-year">—</span></div>
+            </div>
+            <div class="breakdown">
+              <div class="row"><span>Gross pay <span class="sub">(per paycheck)</span></span><span class="amt" id="pc-gross-check">—</span></div>
+              <div class="row"><span>Federal income tax <span class="sub">(per paycheck)</span></span><span class="amt" id="pc-fed-check">—</span></div>
+              <div class="row"><span>Social Security &amp; Medicare — FICA 7.65% <span class="sub">(per paycheck)</span></span><span class="amt" id="pc-fica-check">—</span></div>
+              <div class="row"><span>State tax <span class="sub">(per paycheck)</span></span><span class="amt" id="pc-state-check">—</span></div>
+              <div class="row"><span>Gross pay <span class="sub">(per year)</span></span><span class="amt" id="pc-gross-year">—</span></div>
+              <div class="row"><span>Total deductions <span class="sub">(per year)</span></span><span class="amt" id="pc-ded-year">—</span></div>
+              <div class="row total"><span>Take-home pay <span class="sub">(per year)</span></span><span class="amt" id="pc-net-year2">—</span></div>
+            </div>
+            <p class="note">This is a simplified estimate using the 2026 federal brackets for single filers, the $16,100 standard deduction, and a flat 7.65% FICA rate. It does not include 401(k) contributions, health insurance premiums, local taxes, or credits, so your real paycheck may differ.</p>
+          </div>
+        </article>
+
+        <!-- 2. Hourly to Salary -->
+        <article class="tool" data-cat="convert" data-search="hourly to salary converter annual yearly wage rate hours per week">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div>
+              <h2>Hourly to Salary Converter</h2>
+              <span class="cat">Convert</span>
+            </div>
+          </div>
+          <p class="desc">Turn an hourly wage into a full picture of your pay. Enter your rate and weekly hours to see what you earn each week, each month, and over a full year.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="h2s-rate">Hourly rate</label>
+              <div class="money-input"><span>$</span><input type="number" id="h2s-rate" value="25" min="0" step="0.25" /></div>
+            </div>
+            <div class="field">
+              <label for="h2s-hours">Hours per week</label>
+              <input type="number" id="h2s-hours" value="40" min="0" max="168" step="1" />
+            </div>
+          </div>
+          <div class="results" aria-live="polite">
+            <div class="stat-row">
+              <div class="stat"><span class="k">Per week</span><span class="v" id="h2s-week">—</span></div>
+              <div class="stat"><span class="k">Per month</span><span class="v" id="h2s-month">—</span></div>
+              <div class="stat"><span class="k">Per year</span><span class="v" id="h2s-year">—</span></div>
+            </div>
+            <p class="note">Based on 52 paid weeks a year. Monthly pay is the yearly total divided by 12, so it is a fair average rather than any single month.</p>
+          </div>
+        </article>
+
+        <!-- 3. Salary to Hourly -->
+        <article class="tool" data-cat="convert" data-search="salary to hourly converter true hourly rate annual weeks unpaid time off">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg>
+            </div>
+            <div>
+              <h2>Salary to Hourly Converter</h2>
+              <span class="cat">Convert</span>
+            </div>
+          </div>
+          <p class="desc">Find the true hourly rate behind a salary. If you take unpaid weeks off, lower the weeks worked and the rate adjusts to reflect the hours you actually work.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="s2h-salary">Annual salary</label>
+              <div class="money-input"><span>$</span><input type="number" id="s2h-salary" value="72000" min="0" step="500" /></div>
+            </div>
+            <div class="field">
+              <label for="s2h-hours">Hours per week</label>
+              <input type="number" id="s2h-hours" value="40" min="0" max="168" step="1" />
+            </div>
+            <div class="field">
+              <label for="s2h-weeks">Weeks worked per year</label>
+              <input type="number" id="s2h-weeks" value="52" min="1" max="52" step="1" />
+              <span class="hint">Use 50 if you take 2 unpaid weeks off, 48 for 4 weeks, and so on.</span>
+            </div>
+          </div>
+          <div class="results" aria-live="polite">
+            <div class="stat-row two">
+              <div class="stat net"><span class="k">True hourly rate</span><span class="v" id="s2h-rate">—</span></div>
+              <div class="stat"><span class="k">Hours worked per year</span><span class="v" id="s2h-total-hours">—</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Overtime Calculator -->
+        <article class="tool" data-cat="paycheck" data-search="overtime calculator time and a half double time extra hours pay period">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg>
+            </div>
+            <div>
+              <h2>Overtime Calculator</h2>
+              <span class="cat">Paycheck</span>
+            </div>
+          </div>
+          <p class="desc">See what extra hours are really worth. Add your regular hours and overtime hours, pick time-and-a-half or double time, and get your total pay for the period.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="ot-rate">Base hourly rate</label>
+              <div class="money-input"><span>$</span><input type="number" id="ot-rate" value="22" min="0" step="0.25" /></div>
+            </div>
+            <div class="field">
+              <label for="ot-mult">Overtime rate</label>
+              <select id="ot-mult">
+                <option value="1.5" selected>Time and a half (1.5×)</option>
+                <option value="2">Double time (2×)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ot-reg">Regular hours</label>
+              <input type="number" id="ot-reg" value="40" min="0" step="0.5" />
+            </div>
+            <div class="field">
+              <label for="ot-extra">Overtime hours</label>
+              <input type="number" id="ot-extra" value="6" min="0" step="0.5" />
+            </div>
+          </div>
+          <div class="results" aria-live="polite">
+            <div class="stat-row">
+              <div class="stat"><span class="k">Regular pay</span><span class="v" id="ot-reg-pay">—</span></div>
+              <div class="stat"><span class="k">Overtime pay</span><span class="v" id="ot-ot-pay">—</span></div>
+              <div class="stat net"><span class="k">Total pay</span><span class="v" id="ot-total">—</span></div>
+            </div>
+            <div class="breakdown">
+              <div class="row"><span>Overtime hourly rate</span><span class="amt" id="ot-ot-rate">—</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Raise Calculator -->
+        <article class="tool" data-cat="paycheck" data-search="raise calculator pay increase percent target salary promotion new salary">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+            </div>
+            <div>
+              <h2>Raise Calculator</h2>
+              <span class="cat">Paycheck</span>
+            </div>
+          </div>
+          <p class="desc">Find out what a raise is worth in real money. Enter a percentage increase, or the salary you are aiming for, and see the extra pay per paycheck, per month, and per year.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="raise-current">Current annual salary</label>
+              <div class="money-input"><span>$</span><input type="number" id="raise-current" value="58000" min="0" step="500" /></div>
+            </div>
+            <div class="field full">
+              <label>How do you want to enter the raise?</label>
+              <div class="segmented" role="radiogroup" aria-label="Raise entry mode">
+                <label><input type="radio" name="raise-mode" value="pct" checked /> By percent</label>
+                <label><input type="radio" name="raise-mode" value="target" /> By target salary</label>
+              </div>
+            </div>
+            <div class="field" id="raise-pct-field">
+              <label for="raise-pct">Raise percent</label>
+              <div class="pct-input"><input type="number" id="raise-pct" value="5" min="0" step="0.5" /><span>%</span></div>
+            </div>
+            <div class="field" id="raise-target-field" style="display:none">
+              <label for="raise-target">Target salary</label>
+              <div class="money-input"><span>$</span><input type="number" id="raise-target" value="62000" min="0" step="500" /></div>
+            </div>
+          </div>
+          <div class="results" aria-live="polite">
+            <div class="stat-row two">
+              <div class="stat net"><span class="k">New salary</span><span class="v" id="raise-new">—</span></div>
+              <div class="stat"><span class="k">Raise percent</span><span class="v" id="raise-pct-out">—</span></div>
+            </div>
+            <div class="breakdown">
+              <div class="row"><span>Extra per paycheck <span class="sub">(biweekly, 26 a year)</span></span><span class="amt" id="raise-extra-check">—</span></div>
+              <div class="row"><span>Extra per month</span><span class="amt" id="raise-extra-month">—</span></div>
+              <div class="row total"><span>Extra per year</span><span class="amt" id="raise-extra-year">—</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Bonus Calculator -->
+        <article class="tool" data-cat="extra" data-search="bonus calculator withholding supplemental 22 percent net bonus after tax">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4"/><path d="M5 12v9h14v-9M12 8v13M12 8s-4.5.2-4.5-2.4C7.5 3.4 10.6 3 12 8zM12 8s4.5.2 4.5-2.4C16.5 3.4 13.4 3 12 8z"/></svg>
+            </div>
+            <div>
+              <h2>Bonus Calculator <span class="estimate-tag">Estimate</span></h2>
+              <span class="cat">Extra Pay</span>
+            </div>
+          </div>
+          <p class="desc">A bonus looks smaller on payday because of withholding. This estimate applies the standard 22% federal supplemental rate plus Social Security and Medicare, so you can see roughly what you will actually receive.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="bonus-amount">Bonus amount (gross)</label>
+              <div class="money-input"><span>$</span><input type="number" id="bonus-amount" value="5000" min="0" step="100" /></div>
+            </div>
+            <div class="field">
+              <label for="bonus-state">State tax <span class="hint">(optional, flat %)</span></label>
+              <div class="pct-input"><input type="number" id="bonus-state" value="0" min="0" max="20" step="0.1" /><span>%</span></div>
+            </div>
+          </div>
+          <div class="results" aria-live="polite">
+            <div class="stat-row two">
+              <div class="stat net"><span class="k">Estimated net bonus</span><span class="v" id="bonus-net">—</span></div>
+              <div class="stat"><span class="k">Total withheld</span><span class="v" id="bonus-withheld">—</span></div>
+            </div>
+            <div class="breakdown">
+              <div class="row"><span>Federal withholding (22%)</span><span class="amt" id="bonus-fed">—</span></div>
+              <div class="row"><span>Social Security &amp; Medicare — FICA (7.65%)</span><span class="amt" id="bonus-fica">—</span></div>
+              <div class="row"><span>State tax</span><span class="amt" id="bonus-state-out">—</span></div>
+            </div>
+            <p class="note">Estimate only. Employers usually withhold a flat 22% federal tax on bonuses, but your final tax bill is settled when you file your return, so the amount you keep can change.</p>
+          </div>
+        </article>
+
+        <!-- 7. Commission Calculator -->
+        <article class="tool" data-cat="extra" data-search="commission calculator sales rate tier base salary total pay earnings">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5L5 19M6.5 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17.5 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg>
+            </div>
+            <div>
+              <h2>Commission Calculator</h2>
+              <span class="cat">Extra Pay</span>
+            </div>
+          </div>
+          <p class="desc">Work out commission on your sales, including a second, higher tier if your plan has one. Add your base salary to see your total pay for the year.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="comm-base">Base salary (per year)</label>
+              <div class="money-input"><span>$</span><input type="number" id="comm-base" value="45000" min="0" step="500" /></div>
+            </div>
+            <div class="field">
+              <label for="comm-sales">Total sales amount</label>
+              <div class="money-input"><span>$</span><input type="number" id="comm-sales" value="250000" min="0" step="1000" /></div>
+            </div>
+            <div class="field">
+              <label for="comm-rate1">Commission rate — tier 1</label>
+              <div class="pct-input"><input type="number" id="comm-rate1" value="5" min="0" step="0.25" /><span>%</span></div>
+            </div>
+            <div class="field">
+              <label for="comm-threshold">Tier 2 starts above <span class="hint">(sales, optional)</span></label>
+              <div class="money-input"><span>$</span><input type="number" id="comm-threshold" value="200000" min="0" step="1000" /></div>
+            </div>
+            <div class="field">
+              <label for="comm-rate2">Commission rate — tier 2 <span class="hint">(optional)</span></label>
+              <div class="pct-input"><input type="number" id="comm-rate2" value="8" min="0" step="0.25" /><span>%</span></div>
+            </div>
+          </div>
+          <div class="results" aria-live="polite">
+            <div class="stat-row two">
+              <div class="stat net"><span class="k">Commission earned</span><span class="v" id="comm-earned">—</span></div>
+              <div class="stat net"><span class="k">Total pay (base + commission)</span><span class="v" id="comm-total">—</span></div>
+            </div>
+            <div class="breakdown">
+              <div class="row"><span>Tier 1 commission</span><span class="amt" id="comm-tier1">—</span></div>
+              <div class="row"><span>Tier 2 commission</span><span class="amt" id="comm-tier2">—</span></div>
+            </div>
+            <p class="note">Leave the tier 2 rate at 0 if your plan pays a single flat rate. Sales up to the tier 2 threshold earn the tier 1 rate; only the amount above it earns the tier 2 rate.</p>
+          </div>
+        </article>
+
+        <!-- 8. Pay Frequency Converter -->
+        <article class="tool" data-cat="convert" data-search="pay frequency converter weekly biweekly semimonthly monthly annual salary schedule table">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            </div>
+            <div>
+              <h2>Pay Frequency Converter</h2>
+              <span class="cat">Convert</span>
+            </div>
+          </div>
+          <p class="desc">One yearly figure, every pay schedule. Enter an annual amount — gross or take-home — and see exactly what it works out to weekly, biweekly, semimonthly, and monthly.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="freq-amount">Annual amount</label>
+              <div class="money-input"><span>$</span><input type="number" id="freq-amount" value="60000" min="0" step="500" /></div>
+            </div>
+            <div class="field">
+              <label for="freq-kind">This amount is</label>
+              <select id="freq-kind">
+                <option value="Gross pay" selected>Gross pay (before tax)</option>
+                <option value="Net pay">Net pay (take-home)</option>
+              </select>
+            </div>
+          </div>
+          <div class="results" aria-live="polite">
+            <table class="freq">
+              <thead>
+                <tr><th>Pay schedule</th><th>Paychecks a year</th><th class="amt" id="freq-col-label">Gross pay</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Weekly</td><td>52</td><td class="amt" id="freq-weekly">—</td></tr>
+                <tr><td>Biweekly</td><td>26</td><td class="amt" id="freq-biweekly">—</td></tr>
+                <tr><td>Semimonthly</td><td>24</td><td class="amt" id="freq-semi">—</td></tr>
+                <tr><td>Monthly</td><td>12</td><td class="amt" id="freq-monthly">—</td></tr>
+                <tr><td>Annual</td><td>1</td><td class="amt" id="freq-annual">—</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Biweekly and semimonthly are not the same thing: biweekly pays every two weeks (26 paychecks, so two months a year have three), while semimonthly pays twice a month on set dates (24 paychecks).</p>
+          </div>
+        </article>
+
+        <!-- 9. Target Hourly Rate Finder -->
+        <article class="tool" data-cat="paycheck" data-search="target hourly rate finder needed wage desired monthly take home goal job offer">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+            </div>
+            <div>
+              <h2>Target Hourly Rate Finder</h2>
+              <span class="cat">Paycheck</span>
+            </div>
+          </div>
+          <p class="desc">Start from the take-home pay you actually need each month and work backwards. This shows the gross pay, and the hourly rate, a job would need to offer to hit that target.</p>
+          <div class="fields">
+            <div class="field">
+              <label for="target-takehome">Desired take-home pay (per month)</label>
+              <div class="money-input"><span>$</span><input type="number" id="target-takehome" value="4000" min="0" step="50" /></div>
+            </div>
+            <div class="field">
+              <label for="target-tax">Rough tax &amp; deductions</label>
+              <div class="pct-input"><input type="number" id="target-tax" value="22" min="0" max="60" step="1" /><span>%</span></div>
+              <span class="hint">20–25% is a common rough range for many US workers.</span>
+            </div>
+            <div class="field">
+              <label for="target-hours">Hours per week</label>
+              <input type="number" id="target-hours" value="40" min="0" max="168" step="1" />
+            </div>
+          </div>
+          <div class="results" aria-live="polite">
+            <div class="stat-row">
+              <div class="stat net"><span class="k">Required hourly rate</span><span class="v" id="target-rate">—</span></div>
+              <div class="stat"><span class="k">Required gross per month</span><span class="v" id="target-gross-month">—</span></div>
+              <div class="stat"><span class="k">Required gross per year</span><span class="v" id="target-gross-year">—</span></div>
+            </div>
+            <p class="note">A planning estimate, not an exact tax calculation. Use the Paycheck Calculator above to check a specific salary offer in more detail.</p>
+          </div>
+        </article>
+
+        <!-- 10. PTO Payout Calculator -->
+        <article class="tool" data-cat="extra" data-search="pto payout calculator unused vacation time off hours days leaving job value">
+          <div class="tool-head">
+            <div class="tool-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 1 7 7H5a7 7 0 0 1 7-7zM12 10v11M5.5 21h13"/></svg>
+            </div>
+            <div>
+              <h2>PTO Payout Calculator</h2>
+              <span class="cat">Extra Pay</span>
+            </div>
+          </div>
+          <p class="desc">Leaving a job with unused vacation time? Enter your unused PTO and your hourly rate to see what that time is worth in dollars.</p>
+          <div class="fields">
+            <div class="field full">
+              <label>Enter unused PTO in</label>
+              <div class="segmented" role="radiogroup" aria-label="PTO unit">
+                <label><input type="radio" name="pto-unit" value="hours" checked /> Hours</label>
+                <label><input type="radio" name="pto-unit" value="days" /> Days</label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pto-amount" id="pto-amount-label">Unused PTO hours</label>
+              <input type="number" id="pto-amount" value="60" min="0" step="1" />
+            </div>
+            <div class="field">
+              <label for="pto-rate">Your hourly rate</label>
+              <div class="money-input"><span>$</span><input type="number" id="pto-rate" value="26" min="0" step="0.25" /></div>
+            </div>
+          </div>
+          <div class="results" aria-live="polite">
+            <div class="stat-row two">
+              <div class="stat net"><span class="k">PTO payout value</span><span class="v" id="pto-value">—</span></div>
+              <div class="stat"><span class="k">Unused time</span><span class="v" id="pto-time">—</span></div>
+            </div>
+            <p class="note">Days are counted at 8 hours each. Whether unused PTO must be paid out depends on your state law and your employer's policy — some states require it, others leave it to the company handbook. This figure is the gross value before any tax withholding.</p>
+          </div>
+        </article>
+      </div>
+      <div class="no-results" id="noResults">
+        <p><strong>No tool matches that search.</strong><br />Try a word like “bonus”, “overtime” or “salary” — or clear the search to see all 10 tools.</p>
+      </div>
+
+      <section class="info" id="about">
+        <h2>About PaycheckKit</h2>
+        <p>PaycheckKit is a small set of free calculators built for one everyday question: <strong>what is my pay, really?</strong> Job offers are quoted as yearly salaries, job ads list hourly rates, and paychecks arrive on all kinds of schedules — it is easy to lose track of how those numbers compare.</p>
+        <p>Each tool here does one job and does it clearly. Convert an hourly wage to a salary, check what a raise adds to every paycheck, estimate what a bonus will actually pay after withholding, or work backwards from the monthly income you need. Everything runs in your browser: <strong>your numbers are never uploaded, stored, or shared.</strong></p>
+        <p>Questions or a suggestion for a new calculator? Email us at <span >hello [at] tapetoolhq.com</span> — we read every message.</p>
+        <div class="disclaimer">
+          <strong>Please read — estimate disclaimer</strong>
+          Every result on this page is a simplified estimate provided for general education only. Tax figures use simplified 2026 federal brackets for a single filer and flat percentage rates, and they do not account for your full situation — deductions, credits, retirement contributions, benefits, or local taxes can all change the real numbers. Nothing here is tax, legal, or financial advice. For decisions that matter, check your pay stub or talk to a qualified tax professional.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <h2>More Tools — Our Network</h2>
+        <p class="sub">PaycheckKit is part of the TapeToolHQ family of free tools. Try one of our sister sites:</p>
+        <ul class="network">
+          <li><a href="https://tools.tapetoolhq.com"><span class="n">ToolBench</span><span class="d">ToolBench</span></a></li>
+          <li><a href="https://creatorkit.tapetoolhq.com"><span class="n">CreatorKit</span><span class="d">CreatorKit</span></a></li>
+          <li><a href="https://prokit.tapetoolhq.com"><span class="n">ProKit</span><span class="d">ProKit</span></a></li>
+          <li><a href="https://devkit.tapetoolhq.com"><span class="n">DevKit</span><span class="d">DevKit</span></a></li>
+          <li><a href="https://codeora.tapetoolhq.com"><span class="n">Codeora</span><span class="d">Codeora</span></a></li>
+          <li><a href="https://pdfkit.tapetoolhq.com"><span class="n">PDFKit</span><span class="d">PDFKit</span></a></li>
+          <li><a href="https://netkit.tapetoolhq.com"><span class="n">NetKit</span><span class="d">NetKit</span></a></li>
+          <li><a href="https://resumekit.tapetoolhq.com"><span class="n">ResumeKit</span><span class="d">ResumeKit</span></a></li>
+          <li><a href="https://imagekit.tapetoolhq.com"><span class="n">ImageKit</span><span class="d">ImageKit</span></a></li>
+          <li><a href="https://healthkit.tapetoolhq.com"><span class="n">HealthKit</span><span class="d">HealthKit</span></a></li>
+          <li><a href="https://sellerkit.tapetoolhq.com"><span class="n">SellerKit</span><span class="d">SellerKit</span></a></li>
+          <li><a href="https://studykit.tapetoolhq.com"><span class="n">StudyKit</span><span class="d">StudyKit</span></a></li>
+          <li><a href="https://typingkit.tapetoolhq.com"><span class="n">TypingKit</span><span class="d">TypingKit</span></a></li>
+          <li><a href="https://currencykit.tapetoolhq.com"><span class="n">CurrencyKit</span><span class="d">CurrencyKit</span></a></li>
+          <li><a href="https://wheelkit.tapetoolhq.com"><span class="n">WheelKit</span><span class="d">WheelKit</span></a></li>
+          <li><a href="https://datekit.tapetoolhq.com"><span class="n">DateKit</span><span class="d">DateKit</span></a></li>
+          <li><a href="https://mortgagekit.tapetoolhq.com"><span class="n">MortgageKit</span><span class="d">MortgageKit</span></a></li>
+          <li><a href="https://investkit.tapetoolhq.com"><span class="n">InvestKit</span><span class="d">InvestKit</span></a></li>
+          <li><a href="https://mathkit.tapetoolhq.com"><span class="n">MathKit</span><span class="d">MathKit</span></a></li>
+          <li><a href="https://tempokit.tapetoolhq.com"><span class="n">TempoKit</span><span class="d">TempoKit</span></a></li>
+          <li><a href="https://buildkit.tapetoolhq.com"><span class="n">BuildKit</span><span class="d">BuildKit</span></a></li>
+          <li><a href="https://convertkit.tapetoolhq.com"><span class="n">ConvertKit</span><span class="d">ConvertKit</span></a></li>
+          <li><a href="https://energykit.tapetoolhq.com"><span class="n">Home energy calculators</span><span class="d">EnergyKit</span></a></li>
+          <li><a href="https://seokit.tapetoolhq.com"><span class="n">Free SEO tools: OG tags, sitemap validator, schema generator</span><span class="d">SEOKit</span></a></li>
+          <li><a href="https://pensionkit.tapetoolhq.com"><span class="n">Pension & retirement calculators: Social Security, RMD, drawdown</span><span class="d">PensionKit</span></a></li>
+          <li><a href="https://tokenkit.tapetoolhq.com"><span class="n">Token counter & AI API cost tools</span><span class="d">TokenKit</span></a></li>
+          <li><a href="https://visakit.tapetoolhq.com"><span class="n">Skilled migration points calculator</span><span class="d">VisaKit</span></a></li>
+        </ul>
+        <p class="foot-note">PaycheckKit — part of the TapeToolHQ network. Contact: <span >hello [at] tapetoolhq.com</span>. All calculators are free and run entirely in your browser.</p>
+      </div>
+    <p>© 2026 TapeToolHQ. All rights reserved. Content on this site may not be copied, reproduced, or republished without written permission.</p></footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        var moneyFmt = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+        var moneyFmt2 = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        var numFmt = new Intl.NumberFormat("en-US");
+
+        function $(id) { return document.getElementById(id); }
+        function val(id) {
+          var n = parseFloat($(id).value);
+          return isNaN(n) || n < 0 ? 0 : n;
+        }
+        function setMoney(id, n) { $(id).textContent = moneyFmt.format(Math.round(n)); }
+        function setMoney2(id, n) { $(id).textContent = moneyFmt2.format(n); }
+        function radio(name) {
+          var el = document.querySelector('input[name="' + name + '"]:checked');
+          return el ? el.value : "";
+        }
+
+        /* ---------- 1. Paycheck Calculator ---------- */
+        // Simplified 2026 federal brackets, single filer. [upper limit of bracket, rate]
+        var BRACKETS_2026_SINGLE = [
+          [12400, 0.10], [50400, 0.12], [105700, 0.22], [201775, 0.24],
+          [256225, 0.32], [640600, 0.35], [Infinity, 0.37]
+        ];
+        var STD_DEDUCTION_2026_SINGLE = 16100;
+
+        function federalTax(taxable) {
+          var tax = 0, prev = 0;
+          for (var i = 0; i < BRACKETS_2026_SINGLE.length; i++) {
+            var limit = BRACKETS_2026_SINGLE[i][0], rate = BRACKETS_2026_SINGLE[i][1];
+            if (taxable > prev) {
+              tax += (Math.min(taxable, limit) - prev) * rate;
+              prev = limit;
+            } else { break; }
+          }
+          return tax;
+        }
+
+        function calcPaycheck() {
+          var type = radio("pc-type");
+          var hourly = type === "hourly";
+          $("pc-salary-field").style.display = hourly ? "none" : "";
+          $("pc-hourly-field").style.display = hourly ? "" : "none";
+          $("pc-hours-field").style.display = hourly ? "" : "none";
+
+          var grossAnnual = hourly ? val("pc-rate") * val("pc-hours") * 52 : val("pc-salary");
+          var periods = parseFloat($("pc-freq").value) || 26;
+          var stateRate = val("pc-state") / 100;
+
+          var taxable = Math.max(0, grossAnnual - STD_DEDUCTION_2026_SINGLE);
+          var fedAnnual = federalTax(taxable);
+          var ficaAnnual = grossAnnual * 0.0765;
+          var stateAnnual = grossAnnual * stateRate;
+          var dedAnnual = fedAnnual + ficaAnnual + stateAnnual;
+          var netAnnual = grossAnnual - dedAnnual;
+
+          setMoney("pc-net-check", netAnnual / periods);
+          setMoney("pc-net-month", netAnnual / 12);
+          setMoney("pc-net-year", netAnnual);
+          setMoney("pc-gross-check", grossAnnual / periods);
+          setMoney("pc-fed-check", fedAnnual / periods);
+          setMoney("pc-fica-check", ficaAnnual / periods);
+          setMoney("pc-state-check", stateAnnual / periods);
+          setMoney("pc-gross-year", grossAnnual);
+          setMoney("pc-ded-year", dedAnnual);
+          setMoney("pc-net-year2", netAnnual);
+        }
+
+        /* ---------- 2. Hourly to Salary ---------- */
+        function calcH2S() {
+          var weekly = val("h2s-rate") * val("h2s-hours");
+          setMoney("h2s-week", weekly);
+          setMoney("h2s-month", weekly * 52 / 12);
+          setMoney("h2s-year", weekly * 52);
+        }
+
+        /* ---------- 3. Salary to Hourly ---------- */
+        function calcS2H() {
+          var hoursYear = val("s2h-hours") * val("s2h-weeks");
+          var rate = hoursYear > 0 ? val("s2h-salary") / hoursYear : 0;
+          setMoney2("s2h-rate", rate);
+          $("s2h-total-hours").textContent = numFmt.format(Math.round(hoursYear));
+        }
+
+        /* ---------- 4. Overtime ---------- */
+        function calcOT() {
+          var rate = val("ot-rate");
+          var mult = parseFloat($("ot-mult").value) || 1.5;
+          var regPay = rate * val("ot-reg");
+          var otRate = rate * mult;
+          var otPay = otRate * val("ot-extra");
+          setMoney("ot-reg-pay", regPay);
+          setMoney("ot-ot-pay", otPay);
+          setMoney("ot-total", regPay + otPay);
+          setMoney2("ot-ot-rate", otRate);
+        }
+
+        /* ---------- 5. Raise ---------- */
+        function calcRaise() {
+          var mode = radio("raise-mode");
+          $("raise-pct-field").style.display = mode === "pct" ? "" : "none";
+          $("raise-target-field").style.display = mode === "target" ? "" : "none";
+          var current = val("raise-current");
+          var next, pct;
+          if (mode === "target") {
+            next = val("raise-target");
+            pct = current > 0 ? (next - current) / current * 100 : 0;
+          } else {
+            pct = val("raise-pct");
+            next = current * (1 + pct / 100);
+          }
+          var extra = next - current;
+          setMoney("raise-new", next);
+          $("raise-pct-out").textContent = (Math.round(pct * 10) / 10).toLocaleString("en-US") + "%";
+          setMoney("raise-extra-check", extra / 26);
+          setMoney("raise-extra-month", extra / 12);
+          setMoney("raise-extra-year", extra);
+        }
+
+        /* ---------- 6. Bonus ---------- */
+        function calcBonus() {
+          var bonus = val("bonus-amount");
+          var fed = bonus * 0.22;
+          var fica = bonus * 0.0765;
+          var state = bonus * val("bonus-state") / 100;
+          var withheld = fed + fica + state;
+          setMoney("bonus-net", bonus - withheld);
+          setMoney("bonus-withheld", withheld);
+          setMoney("bonus-fed", fed);
+          setMoney("bonus-fica", fica);
+          setMoney("bonus-state-out", state);
+        }
+
+        /* ---------- 7. Commission ---------- */
+        function calcComm() {
+          var sales = val("comm-sales");
+          var threshold = val("comm-threshold");
+          var rate2 = val("comm-rate2");
+          var tier1Sales = sales, tier2Sales = 0;
+          if (rate2 > 0 && threshold > 0 && sales > threshold) {
+            tier1Sales = threshold;
+            tier2Sales = sales - threshold;
+          }
+          var tier1 = tier1Sales * val("comm-rate1") / 100;
+          var tier2 = tier2Sales * rate2 / 100;
+          var earned = tier1 + tier2;
+          setMoney("comm-tier1", tier1);
+          setMoney("comm-tier2", tier2);
+          setMoney("comm-earned", earned);
+          setMoney("comm-total", val("comm-base") + earned);
+        }
+
+        /* ---------- 8. Pay Frequency Converter ---------- */
+        function calcFreq() {
+          var annual = val("freq-amount");
+          $("freq-col-label").textContent = $("freq-kind").value;
+          setMoney("freq-weekly", annual / 52);
+          setMoney("freq-biweekly", annual / 26);
+          setMoney("freq-semi", annual / 24);
+          setMoney("freq-monthly", annual / 12);
+          setMoney("freq-annual", annual);
+        }
+
+        /* ---------- 9. Target Hourly Rate Finder ---------- */
+        function calcTarget() {
+          var takeHome = val("target-takehome");
+          var taxPct = Math.min(val("target-tax"), 99);
+          var grossMonth = takeHome / (1 - taxPct / 100);
+          var grossYear = grossMonth * 12;
+          var hoursYear = val("target-hours") * 52;
+          var rate = hoursYear > 0 ? grossYear / hoursYear : 0;
+          setMoney2("target-rate", rate);
+          setMoney("target-gross-month", grossMonth);
+          setMoney("target-gross-year", grossYear);
+        }
+
+        /* ---------- 10. PTO Payout ---------- */
+        function calcPTO() {
+          var unit = radio("pto-unit");
+          var amount = val("pto-amount");
+          $("pto-amount-label").textContent = unit === "days" ? "Unused PTO days" : "Unused PTO hours";
+          var hours = unit === "days" ? amount * 8 : amount;
+          var days = hours / 8;
+          setMoney("pto-value", hours * val("pto-rate"));
+          $("pto-time").textContent = numFmt.format(Math.round(hours)) + " hrs (" + (Math.round(days * 10) / 10).toLocaleString("en-US") + " days)";
+        }
+
+        /* ---------- Wire up live calculation ---------- */
+        var calculators = [
+          { ids: ["pc-salary", "pc-rate", "pc-hours", "pc-freq", "pc-status", "pc-state"], radios: ["pc-type"], fn: calcPaycheck },
+          { ids: ["h2s-rate", "h2s-hours"], fn: calcH2S },
+          { ids: ["s2h-salary", "s2h-hours", "s2h-weeks"], fn: calcS2H },
+          { ids: ["ot-rate", "ot-mult", "ot-reg", "ot-extra"], fn: calcOT },
+          { ids: ["raise-current", "raise-pct", "raise-target"], radios: ["raise-mode"], fn: calcRaise },
+          { ids: ["bonus-amount", "bonus-state"], fn: calcBonus },
+          { ids: ["comm-base", "comm-sales", "comm-rate1", "comm-threshold", "comm-rate2"], fn: calcComm },
+          { ids: ["freq-amount", "freq-kind"], fn: calcFreq },
+          { ids: ["target-takehome", "target-tax", "target-hours"], fn: calcTarget },
+          { ids: ["pto-amount", "pto-rate"], radios: ["pto-unit"], fn: calcPTO }
+        ];
+        calculators.forEach(function (c) {
+          c.ids.forEach(function (id) {
+            var el = $(id);
+            if (el) { el.addEventListener("input", c.fn); el.addEventListener("change", c.fn); }
+          });
+          if (c.radios) {
+            c.radios.forEach(function (name) {
+              document.querySelectorAll('input[name="' + name + '"]').forEach(function (r) {
+                r.addEventListener("change", c.fn);
+              });
+            });
+          }
+          c.fn();
+        });
+
+        /* ---------- Search + category filter ---------- */
+        var tools = Array.prototype.slice.call(document.querySelectorAll(".tool"));
+        var activeFilter = "all";
+        var searchText = "";
+
+        function applyFilter() {
+          var visible = 0;
+          tools.forEach(function (t) {
+            var catOk = activeFilter === "all" || t.getAttribute("data-cat") === activeFilter;
+            var hay = (t.querySelector("h2").textContent + " " + t.getAttribute("data-search")).toLowerCase();
+            var searchOk = !searchText || hay.indexOf(searchText) !== -1;
+            var show = catOk && searchOk;
+            t.style.display = show ? "" : "none";
+            if (show) { visible++; }
+          });
+          $("noResults").style.display = visible === 0 ? "block" : "none";
+        }
+
+        $("toolSearch").addEventListener("input", function () {
+          searchText = this.value.trim().toLowerCase();
+          applyFilter();
+        });
+        document.querySelectorAll(".chip").forEach(function (chip) {
+          chip.addEventListener("click", function () {
+            document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+            chip.setAttribute("aria-pressed", "true");
+            activeFilter = chip.getAttribute("data-filter");
+            applyFilter();
+          });
+        });
+      })();
+    </script>
+</body>
+</html>
